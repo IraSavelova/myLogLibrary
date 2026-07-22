@@ -1,0 +1,19 @@
+# Build files
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Executables
+logger
+
+# Log files
+*.log
+*.txt
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
