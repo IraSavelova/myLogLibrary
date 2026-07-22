@@ -1,7 +1,7 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -fPIC
 
-LIB_NAME = libmyLogLibrary.dylib
+LIB_NAME = libmyLogLibrary.so
 LIB_SRC = myLogLibrary.cpp
 LIB_OBJ = myLogLibrary.o
 
@@ -19,7 +19,7 @@ all: library app
 library: $(LIB_NAME)
 
 $(LIB_NAME): $(LIB_OBJ)
-	$(CXX) -dynamiclib -o $@ $^
+	$(CXX) -shared -o $@ $^
 
 myLogLibrary.o: myLogLibrary.cpp myLogLibrary.hpp
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
@@ -38,7 +38,7 @@ ThreadSafeQueue.o: ThreadSafeQueue.cpp ThreadSafeQueue.hpp
 
 # Запуск приложения (тест)
 test: app
-	DYLD_LIBRARY_PATH=. ./$(APP_NAME) test.log INFO
+	LD_LIBRARY_PATH=. ./$(APP_NAME) test.log INFO
 
 # Очистка временных файлов
 clean:
